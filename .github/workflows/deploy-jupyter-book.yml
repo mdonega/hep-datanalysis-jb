@@ -11,6 +11,30 @@ on:
 
 jobs:
 
+test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        # Test both versions side-by-side first, then remove '3.9' once green
+        python-version: ['3.9', '3.12']
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5 # (or @v7 on newer runners)
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: 'pip' # Automatically keys cache by OS + Python version + requirements.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip setuptools wheel
+          pip install -r requirements.txt
+
+      - name: Run tests
+        run: pytest
+
   deploy-book:
     runs-on: ubuntu-latest
 
