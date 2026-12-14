@@ -7,7 +7,7 @@
 
 #######################################################################################
 # Book settings
-title                       : Statistical Methods and Data Analysis Techniques
+title                       : Statistical Methods and Data Analysis Techniques in Experimental Physics
 author                      : Mauro Donega
 copyright                   : "2021"  # Copyright year to be placed in the footer
 logo                        : "images/logo.png" # A path to the book logo
